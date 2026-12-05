@@ -22,10 +22,11 @@
 
   <link rel="stylesheet" href="./styles.css?v=0.2">
 
-  <!-- 載入次序：資料庫 → 主功能 → 買樓模組 -->
+  <!-- 順序不能對調：資料庫、核心、附加功能 -->
   <script src="./db.js?v=0.2" defer></script>
   <script src="./app.js?v=0.2" defer></script>
   <script src="./house.js?v=0.2" defer></script>
+  <script src="./accounts.js?v=0.3" defer></script>
 </head>
 
 <body>
@@ -35,10 +36,17 @@
     <p class="muted">記錄現在，準備未來的家。</p>
 
     <div class="notice">
-      核心測試版 v0.2：
-      請先用測試資料驗證記帳與備份。
+      核心測試版 v0.3：
+      已加入帳戶管理及安全清空功能。
       本機保存不等於備份，暫未支援離線使用。
     </div>
+
+    <button
+      type="button"
+      class="secondary full"
+      data-page="accounts">
+      管理帳戶／清理測試資料
+    </button>
   </header>
 
   <main>
