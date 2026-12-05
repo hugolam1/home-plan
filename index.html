@@ -3,41 +3,55 @@
 <head>
   <meta charset="utf-8">
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <meta name="color-scheme" content="light dark">
 
-  <meta name="theme-color"
-        content="#f3f5fa"
-        media="(prefers-color-scheme: light)">
+  <meta
+    name="theme-color"
+    content="#f3f5fa"
+    media="(prefers-color-scheme: light)">
 
-  <meta name="theme-color"
-        content="#101722"
-        media="(prefers-color-scheme: dark)">
+  <meta
+    name="theme-color"
+    content="#101722"
+    media="(prefers-color-scheme: dark)">
 
   <meta name="referrer" content="no-referrer">
 
   <title>買樓管家｜記帳與預算</title>
 
-  <link rel="stylesheet" href="./styles.css?v=0.2">
+  <link
+    rel="stylesheet"
+    href="./styles.css?v=0.2">
 
-  <!-- 順序不能對調：資料庫、核心、附加功能 -->
+  <!--
+    載入次序：
+    本機資料庫 → 記帳核心 → 買樓模組
+    → 帳戶管理 → 金額格式
+  -->
   <script src="./db.js?v=0.2" defer></script>
   <script src="./app.js?v=0.2" defer></script>
   <script src="./house.js?v=0.2" defer></script>
   <script src="./accounts.js?v=0.3" defer></script>
+  <script src="./format.js?v=0.1" defer></script>
 </head>
 
 <body>
   <header class="app-header">
     <div class="eyebrow">每天記帳 · 逐步置業</div>
+
     <h1>買樓管家</h1>
-    <p class="muted">記錄現在，準備未來的家。</p>
+
+    <p class="muted">
+      記錄現在，準備未來的家。
+    </p>
 
     <div class="notice">
-      核心測試版 v0.3：
-      已加入帳戶管理及安全清空功能。
+      核心測試版 v0.4：
+      已加入帳戶管理及金額千位逗號顯示。
       本機保存不等於備份，暫未支援離線使用。
     </div>
 
@@ -74,6 +88,7 @@
 
   <nav class="bottom-nav" aria-label="主要導覽">
     <div class="nav-inner">
+
       <button
         type="button"
         class="nav-button"
@@ -114,6 +129,7 @@
         <span class="nav-icon" aria-hidden="true">⋯</span>
         更多
       </button>
+
     </div>
   </nav>
 
