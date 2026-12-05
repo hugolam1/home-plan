@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>買樓管家｜建立中</title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f5fa;
+      --card: #ffffff;
+      --text: #18243b;
+      --muted: #64748b;
+      --line: #dce3ee;
+      --accent: #2454b8;
+      --tag: #e9f6ef;
+      --success: #17633e;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101722;
+        --card: #1b2535;
+        --text: #edf2fa;
+        --muted: #a6b5cb;
+        --line: #344158;
+        --accent: #9bbcff;
+        --tag: #173d30;
+        --success: #96e2b8;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "PingFang TC", sans-serif;
+      line-height: 1.7;
+    }
+
+    main {
+      max-width: 520px;
+      margin: auto;
+      padding:
+        calc(28px + env(safe-area-inset-top))
+        20px
+        calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: 34px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    p {
+      margin: 8px 0;
+      color: var(--muted);
+    }
+
+    .card {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: var(--tag);
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li { margin: 10px 0; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="eyebrow">我的置業計劃</div>
+    <h1>買樓管家</h1>
+    <p>由每天記帳開始，一步步接近自己的家。</p>
+
+    <section class="card">
+      <span class="status">測試首頁已載入</span>
+      <h2 style="margin-top:16px">網站建立中</h2>
+      <p>
+        如果你透過 GitHub Pages 網址看到這個畫面，
+        代表首頁已成功發布。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>接下來加入的功能</h2>
+      <ul>
+        <li>每日收入與支出記錄</li>
+        <li>每月預算及超支提示</li>
+        <li>稅款、應急金及買樓基金</li>
+        <li>買樓進度與按揭試算</li>
+        <li>本機儲存及備份還原</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>目前只是測試頁</h2>
+      <p>
+        記帳及資料保存功能尚未加入，
+        請暫時不要用這個版本記錄正式帳目。
+      </p>
+    </section>
+
+    <footer>測試版本 0.1 · 外觀跟隨手機系統</footer>
+  </main>
+</body>
+</html>
