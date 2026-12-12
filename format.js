@@ -1,5 +1,5 @@
-/* 買樓管家：金額輸入千位分隔
-   只處理顯示，提交前還原為計算用的純數字。
+/* 買樓管家：金額千位分隔 v0.2
+   畫面保留逗號，FormData 提交時移除逗號。
 */
 (() => {
   "use strict";
@@ -26,14 +26,14 @@
   }
 
   function plain(value) {
-    return String(value).replace(/[,，]/g, "");
+    return String(value).replace(/[,，]/g, "").trim();
   }
 
   function formatted(value) {
     const raw = plain(value);
 
-    // 容許輸入中的負號、小數點及小數部分。
-    // 無效文字不自動刪除，交由原本驗證提示。
+    // 保留未完成的輸入，例如負號或小數點。
+    // 其他無效字元交由原有金額驗證處理。
     if (!/^-?\d*(?:\.\d*)?$/.test(raw)) {
       return value;
     }
@@ -112,9 +112,11 @@
     });
   }
 
-  // 輸入及貼上時即時加上千位分隔。
   document.addEventListener("input", (event) => {
-    if (!isMoneyInput(event.target) || event.isComposing) return;
+    if (!isMoneyInput(event.target) || event.isComposing) {
+      return;
+    }
+
     formatInput(event.target, true);
   });
 
@@ -130,9 +132,37 @@
     }
   });
 
-  // 捕獲階段先移除逗號，讓現有 FormData 及金額驗證正常運作。
+  /*
+    核心修正：
+    每次 new FormData(form) 建立提交資料時，
+    直接把金額欄位轉成不含逗號的數字字串。
+    不依賴畫面何時重新格式化。
+  */
+  document.addEventListener("formdata", (event) => {
+    const form = event.target;
+
+    if (!(form instanceof HTMLFormElement)) return;
+
+    form.querySelectorAll(selector).forEach((input) => {
+      if (
+        input.name &&
+        !input.disabled &&
+        event.formData.has(input.name)
+      ) {
+        event.formData.set(input.name, plain(input.value));
+      }
+    });
+  }, true);
+
+  /*
+    額外相容處理：
+    提交事件開始時先移除畫面逗號。
+    使用 setTimeout，而非 queueMicrotask，
+    等本次同步提交處理完成後才恢復顯示格式。
+  */
   document.addEventListener("submit", (event) => {
     const form = event.target;
+
     if (!(form instanceof HTMLFormElement)) return;
 
     const inputs = [...form.querySelectorAll(selector)];
@@ -141,18 +171,18 @@
       input.value = plain(input.value);
     });
 
-    // 若驗證失敗或取消儲存，仍把留在畫面的欄位格式化。
-    queueMicrotask(() => {
+    setTimeout(() => {
       inputs.forEach((input) => {
-        if (input.isConnected) formatInput(input);
+        if (input.isConnected) {
+          formatInput(input);
+        }
       });
-    });
+    }, 0);
   }, true);
 
   function start() {
     formatAll();
 
-    // 切換頁面或儲存後，介面會重新產生；新欄位也要格式化。
     const content = document.getElementById("content");
 
     if (content) {
